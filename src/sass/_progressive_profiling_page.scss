@@ -11,7 +11,7 @@
     margin-bottom: 0.5rem;
     font-weight: 700;
 
-    @media (--pgn-size-breakpoint-max-width-md) {
+    @include media-breakpoint-down('md') {
       line-height: 1.5rem;
       font-size: 1.125rem;
     }

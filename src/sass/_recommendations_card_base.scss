@@ -64,52 +64,52 @@ $header-height: 104px;
   }
 
   &.light {
-    background-color: var(--pgn-color-white);
+    background-color: $white;
 
     .title {
-      color: var(--pgn-color-black);
+      color: $black;
     }
 
     .subtitle {
-      color: var(--pgn-color-gray-700);
+      color: $gray-700;
     }
 
     .badge {
-      background-color: var(--pgn-color-light-500);
-      color: var(--pgn-color-black);
+      background-color: $light-500;
+      color: $black;
     }
 
     .footer-content {
-      color: var(--pgn-color-gray-700);
+      color: $gray-700;
     }
   }
 
   &.dark {
-    background-color: var(--pgn-color-primary-500);
+    background-color: $primary-500;
 
     .pgn__card-header-title-md {
-      color: var(--pgn-color-white);
+      color: $white;
     }
 
     .pgn__card-header-subtitle-md {
-      color: var(--pgn-color-light-200);
+      color: $light-200;
     }
 
     .title {
-      color: var(--pgn-color-white);
+      color: $white;
     }
 
     .subtitle {
-      color: var(--pgn-color-light-200);
+      color: $light-200;
     }
 
     .badge {
-      background-color: var(--pgn-color-dark-200);
-      color: var(--pgn-color-white);
+      background-color: $dark-200;
+      color: $white;
     }
 
     .footer-content {
-      color: var(--pgn-color-light-200);
+      color: $light-200;
     }
   }
 }
