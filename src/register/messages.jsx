@@ -3,71 +3,71 @@ import { defineMessages } from '@edx/frontend-platform/i18n';
 const messages = defineMessages({
   'register.page.title': {
     id: 'register.page.title',
-    defaultMessage: 'Register | {siteName}',
-    description: 'register page title',
+    defaultMessage: 'Đăng ký | {siteName}',
+    description: 'tiêu đề trang đăng ký',
   },
   // Field labels
   'registration.fullname.label': {
     id: 'registration.fullname.label',
-    defaultMessage: 'Full name',
-    description: 'Label that appears above fullname field',
+    defaultMessage: 'Họ và tên',
+    description: 'Nhãn xuất hiện phía trên trường họ và tên',
   },
   'registration.email.label': {
     id: 'registration.email.label',
     defaultMessage: 'Email',
-    description: 'Label that appears above email field on register page',
+    description: 'Nhãn xuất hiện phía trên trường email trên trang đăng ký',
   },
   'registration.username.label': {
     id: 'registration.username.label',
-    defaultMessage: 'Public username',
-    description: 'Label that appears above username field',
+    defaultMessage: 'Tên đăng nhập công khai',
+    description: 'Nhãn xuất hiện phía trên trường tên đăng nhập',
   },
   'registration.password.label': {
     id: 'registration.password.label',
-    defaultMessage: 'Password',
-    description: 'Label that appears above password field',
+    defaultMessage: 'Mật khẩu',
+    description: 'Nhãn xuất hiện phía trên trường mật khẩu',
   },
   'registration.country.label': {
     id: 'registration.country.label',
-    defaultMessage: 'Country/Region',
-    description: 'Placeholder for the country options dropdown.',
+    defaultMessage: 'Quốc gia/Khu vực',
+    description: 'Placeholder cho menu dropdown các tùy chọn quốc gia.',
   },
   'registration.opt.in.label': {
     id: 'registration.opt.in.label',
-    defaultMessage: 'I agree that {siteName} may send me marketing messages.',
-    description: 'Text for opt in option on register page.',
+    defaultMessage: 'Tôi đồng ý rằng {siteName} có thể gửi cho tôi các tin nhắn tiếp thị.',
+    description: 'Văn bản cho tùy chọn đồng ý trên trang đăng ký.',
   },
   // Help text
   'help.text.name': {
     id: 'help.text.name',
-    defaultMessage: 'This name will be used by any certificates that you earn.',
-    description: 'Help text for fullname field on registration page',
+    defaultMessage: 'Tên này sẽ được sử dụng bởi bất kỳ chứng chỉ nào mà bạn kiếm được.',
+    description: 'Văn bản trợ giúp cho trường họ và tên trên trang đăng ký',
   },
   'help.text.username.1': {
     id: 'help.text.username.1',
-    defaultMessage: 'The name that will identify you in your courses.',
-    description: 'Part of help text for username field on registration page',
+    defaultMessage: 'Tên sẽ xác định bạn trong các khóa học của bạn.',
+    description: 'Một phần của văn bản trợ giúp cho trường tên đăng nhập trên trang đăng ký',
   },
   'help.text.username.2': {
     id: 'help.text.username.2',
-    defaultMessage: 'This can not be changed later.',
-    description: 'Part of help text for username field on registration page',
+    defaultMessage: 'Điều này không thể thay đổi sau này.',
+    description: 'Một phần của văn bản trợ giúp cho trường tên đăng nhập trên trang đăng ký',
   },
   'help.text.email': {
     id: 'help.text.email',
-    defaultMessage: 'For account activation and important updates',
-    description: 'Help text for email field on registration page',
+    defaultMessage: 'Để kích hoạt tài khoản và cập nhật quan trọng',
+    description: 'Văn bản trợ giúp cho trường email trên trang đăng ký',
   },
   // Form buttons
   'create.account.for.free.button': {
     id: 'create.account.for.free.button',
-    defaultMessage: 'Create an account for free',
-    description: 'Label text for registration form submission button',
+    defaultMessage: 'Tạo tài khoản miễn phí',
+    description: 'Văn bản nhãn cho nút gửi form đăng ký',
   },
   'create.account.cta.button': {
     id: 'create.account.cta.button',
     defaultMessage: '{label}',
-    description: 'Label text for registration form submission button for those users who are landing through redirections',
+    description: 'Văn bản nhãn cho nút gửi form đăng ký cho những người dùng đến qua chuyển hướng',
   },
   // Institution login
   'register.institution.login.page.title': {
@@ -78,43 +78,43 @@ const messages = defineMessages({
   // Validation messages
   'empty.name.field.error': {
     id: 'empty.name.field.error',
-    defaultMessage: 'Enter your full name',
-    description: 'Error message for empty fullname field',
+    defaultMessage: 'Nhập họ và tên của bạn',
+    description: 'Thông báo lỗi cho trường họ và tên trống',
   },
   'empty.email.field.error': {
     id: 'empty.email.field.error',
-    defaultMessage: 'Enter your email',
-    description: 'Error message for empty email field',
+    defaultMessage: 'Nhập email của bạn',
+    description: 'Thông báo lỗi cho trường email trống',
   },
   'empty.username.field.error': {
     id: 'empty.username.field.error',
-    defaultMessage: 'Username must be between 2 and 30 characters',
-    description: 'Error message for empty username field',
+    defaultMessage: 'Tên đăng nhập phải từ 2 đến 30 ký tự',
+    description: 'Thông báo lỗi cho trường tên đăng nhập trống',
   },
   'empty.password.field.error': {
     id: 'empty.password.field.error',
-    defaultMessage: 'Password criteria has not been met',
-    description: 'Error message for empty password field',
+    defaultMessage: 'Tiêu chí mật khẩu chưa được đáp ứng',
+    description: 'Thông báo lỗi cho trường mật khẩu trống',
   },
   'empty.country.field.error': {
     id: 'empty.country.field.error',
-    defaultMessage: 'Select your country or region of residence',
-    description: 'Error message when no country/region is selected',
+    defaultMessage: 'Chọn quốc gia hoặc khu vực cư trú của bạn',
+    description: 'Thông báo lỗi khi không có quốc gia/khu vực nào được chọn',
   },
   'invalid.country.field.error': {
     id: 'invalid.country.field.error',
-    defaultMessage: 'Country must match with an option available in the dropdown.',
-    description: 'Error message when country is invalid',
+    defaultMessage: 'Quốc gia phải khớp với một tùy chọn có sẵn trong menu dropdown.',
+    description: 'Thông báo lỗi khi quốc gia không hợp lệ',
   },
   'email.do.not.match': {
     id: 'email.do.not.match',
-    defaultMessage: 'The email addresses do not match.',
-    description: 'Email not match to confirm email',
+    defaultMessage: 'Các địa chỉ email không khớp.',
+    description: 'Email không khớp để xác nhận email',
   },
   'email.invalid.format.error': {
     id: 'email.invalid.format.error',
-    defaultMessage: 'Enter a valid email address',
-    description: 'Validation error for invalid email address',
+    defaultMessage: 'Nhập một địa chỉ email hợp lệ',
+    description: 'Lỗi xác thực cho địa chỉ email không hợp lệ',
   },
   'username.validation.message': {
     id: 'username.validation.message',
@@ -172,34 +172,50 @@ const messages = defineMessages({
   // Terms of Service and Honor Code
   'terms.of.service.and.honor.code': {
     id: 'terms.of.service.and.honor.code',
-    defaultMessage: 'Terms of Service and Honor Code',
-    description: 'Text for the hyperlink that redirects user to terms of service and honor code',
+    defaultMessage: 'Điều khoản Dịch vụ và Quy tắc Danh dự',
+    description: 'Văn bản cho liên kết chuyển hướng người dùng đến điều khoản dịch vụ và quy tắc danh dự',
   },
   'privacy.policy': {
     id: 'privacy.policy',
-    defaultMessage: 'Privacy Policy',
-    description: 'Text for the hyperlink that redirects user to privacy policy',
+    defaultMessage: 'Chính sách Bảo mật',
+    description: 'Văn bản cho liên kết chuyển hướng người dùng đến chính sách bảo mật',
   },
   'honor.code': {
     id: 'honor.code',
-    defaultMessage: 'Honor Code',
-    description: 'Text for the hyperlink that redirects user to the honor code',
+    defaultMessage: 'Quy tắc Danh dự',
+    description: 'Văn bản cho liên kết chuyển hướng người dùng đến quy tắc danh dự',
   },
   'terms.of.service': {
     id: 'terms.of.service',
-    defaultMessage: 'Terms of Service',
-    description: 'Text for the hyperlink that redirects user to the terms of service',
+    defaultMessage: 'Điều khoản Dịch vụ',
+    description: 'Văn bản cho liên kết chuyển hướng người dùng đến điều khoản dịch vụ',
   },
   // miscellaneous strings
   'registration.username.suggestion.label': {
     id: 'registration.username.suggestion.label',
-    defaultMessage: 'Suggested:',
-    description: 'Suggested usernames label text.',
+    defaultMessage: 'Gợi ý:',
+    description: 'Văn bản nhãn tên đăng nhập gợi ý.',
   },
   'did.you.mean.alert.text': {
     id: 'did.you.mean.alert.text',
-    defaultMessage: 'Did you mean',
-    description: 'Did you mean alert suggestion',
+    defaultMessage: 'Ý bạn là',
+    description: 'Gợi ý thông báo "Ý bạn là"',
+  },
+  // Terms and conditions hardcoded text
+  'register.page.terms.of.service.and.honor.code': {
+    id: 'register.page.terms.of.service.and.honor.code',
+    defaultMessage: 'Bằng việc tạo tài khoản, bạn đồng ý với {tosAndHonorCode} và bạn xác nhận rằng {platformName} và mỗi Thành viên xử lý dữ liệu cá nhân của bạn theo {privacyPolicy}.',
+    description: 'Văn bản xuất hiện trên form đăng ký nêu quy tắc danh dự và chính sách bảo mật',
+  },
+  'register.page.terms.of.service': {
+    id: 'register.page.terms.of.service',
+    defaultMessage: 'Tôi đồng ý với {platformName}&nbsp;{termsOfService}',
+    description: 'Văn bản xuất hiện trên form đăng ký nêu điều khoản dịch vụ. Đây là tài liệu pháp lý mà người dùng phải đồng ý.',
+  },
+  'register.page.honor.code': {
+    id: 'register.page.honor.code',
+    defaultMessage: 'Tôi đồng ý với {platformName}&nbsp;{tosAndHonorCode}',
+    description: 'Văn bản xuất hiện trên form đăng ký nêu quy tắc danh dự',
   },
 });
 

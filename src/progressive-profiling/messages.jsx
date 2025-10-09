@@ -3,60 +3,60 @@ import { defineMessages } from '@edx/frontend-platform/i18n';
 const messages = defineMessages({
   'progressive.profiling.page.title': {
     id: 'progressive.profiling.page.title',
-    defaultMessage: 'Welcome | {siteName}',
-    description: 'progressive profiling page title',
+    defaultMessage: 'Chào mừng | {siteName}',
+    description: 'tiêu đề trang hồ sơ tiến bộ',
   },
   'progressive.profiling.page.heading': {
     id: 'progressive.profiling.page.heading',
-    defaultMessage: 'A few questions for you will help us get smarter.',
-    description: 'The page heading for the progressive profiling page.',
+    defaultMessage: 'Một vài câu hỏi cho bạn sẽ giúp chúng tôi trở nên thông minh hơn.',
+    description: 'Tiêu đề trang cho trang hồ sơ tiến bộ.',
   },
   'optional.fields.information.link': {
     id: 'optional.fields.information.link',
-    defaultMessage: 'Learn more about how we use this information.',
-    description: 'Optional fields page information link',
+    defaultMessage: 'Tìm hiểu thêm về cách chúng tôi sử dụng thông tin này.',
+    description: 'Liên kết thông tin trang trường tùy chọn',
   },
   'optional.fields.submit.button': {
     id: 'optional.fields.submit.button',
-    defaultMessage: 'Submit',
-    description: 'Submit button text',
+    defaultMessage: 'Gửi',
+    description: 'Văn bản nút gửi',
   },
   'optional.fields.skip.button': {
     id: 'optional.fields.skip.button',
-    defaultMessage: 'Skip for now',
-    description: 'Skip button text',
+    defaultMessage: 'Bỏ qua bây giờ',
+    description: 'Văn bản nút bỏ qua',
   },
   'optional.fields.next.button': {
     id: 'optional.fields.next.button',
-    defaultMessage: 'Next',
-    description: 'Next button text',
+    defaultMessage: 'Tiếp theo',
+    description: 'Văn bản nút tiếp theo',
   },
   // modal dialog box
   'continue.to.platform': {
     id: 'continue.to.platform',
-    defaultMessage: 'Continue to {platformName}',
-    description: 'Button text for modal when user chooses "skip for now" option',
+    defaultMessage: 'Tiếp tục đến {platformName}',
+    description: 'Văn bản nút cho modal khi người dùng chọn tùy chọn "bỏ qua bây giờ"',
   },
   'modal.title': {
     id: 'modal.title',
-    defaultMessage: 'Thanks for letting us know.',
-    description: 'Heading for welcome page modal',
+    defaultMessage: 'Cảm ơn bạn đã cho chúng tôi biết.',
+    description: 'Tiêu đề cho modal trang chào mừng',
   },
   'modal.description': {
     id: 'modal.description',
-    defaultMessage: 'You can complete your profile in settings at any time if you change your mind.',
-    description: 'Modal body text',
+    defaultMessage: 'Bạn có thể hoàn thành hồ sơ của mình trong cài đặt bất kỳ lúc nào nếu bạn thay đổi ý định.',
+    description: 'Văn bản nội dung modal',
   },
   // error message
   'welcome.page.error.heading': {
     id: 'welcome.page.error.heading',
-    defaultMessage: 'We couldn\'t update your profile',
-    description: 'Error message heading',
+    defaultMessage: 'Chúng tôi không thể cập nhật hồ sơ của bạn',
+    description: 'Tiêu đề thông báo lỗi',
   },
   'welcome.page.error.message': {
     id: 'welcome.page.error.message',
-    defaultMessage: 'An error occurred. You can complete your profile in settings at any time.',
-    description: 'Error message body',
+    defaultMessage: 'Đã xảy ra lỗi. Bạn có thể hoàn thành hồ sơ của mình trong cài đặt bất kỳ lúc nào.',
+    description: 'Nội dung thông báo lỗi',
   },
 });
 export default messages;

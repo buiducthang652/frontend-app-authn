@@ -1,7 +1,7 @@
 {
   "name": "@edx/frontend-app-authn",
   "version": "0.1.0",
-  "description": "Frontend application template",
+  "description": "Ứng dụng frontend cho xác thực người dùng",
   "repository": {
     "type": "git",
     "url": "git+https://github.com/openedx/frontend-app-authn.git"

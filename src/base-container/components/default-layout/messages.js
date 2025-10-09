@@ -3,13 +3,13 @@ import { defineMessages } from '@edx/frontend-platform/i18n';
 const messages = defineMessages({
   'start.learning': {
     id: 'start.learning',
-    defaultMessage: 'Start learning',
-    description: 'Header text for logistration MFE pages',
+    defaultMessage: 'Nền tảng',
+    description: 'Văn bản tiêu đề cho các trang MFE đăng ký',
   },
   'with.site.name': {
     id: 'with.site.name',
-    defaultMessage: 'with {siteName}',
-    description: 'Header text with site name for logistration MFE pages',
+    defaultMessage: '{siteName}',
+    description: 'Văn bản tiêu đề với tên trang web cho các trang MFE đăng ký',
   },
 });
 
