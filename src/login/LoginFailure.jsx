@@ -72,9 +72,9 @@ const LoginFailureMessage = (props) => {
         <p>
           <FormattedMessage
             id="login.inactive.user.error"
-            defaultMessage="In order to sign in, you need to activate your account.{lineBreak}
-            {lineBreak}We just sent an activation link to {email}. If you do not receive an email,
-            check your spam folders or {supportLink}."
+            defaultMessage="Để đăng nhập, bạn cần kích hoạt tài khoản của mình.{lineBreak}
+            {lineBreak}Chúng tôi vừa gửi một liên kết kích hoạt tới {email}. Nếu bạn không nhận được email,
+            hãy kiểm tra thư mục spam hoặc {supportLink}."
             values={{
               lineBreak: <br />,
               email: <strong className="data-hj-suppress">{context.email}</strong>,
@@ -96,8 +96,8 @@ const LoginFailureMessage = (props) => {
         <p>
           <FormattedMessage
             id="allowed.domain.login.error"
-            description="Display this error message when staff user try to login through password"
-            defaultMessage="As {allowedDomain} user, You must login with your {allowedDomain} {tpaLink}."
+            description="Hiển thị thông báo lỗi này khi người dùng nhân viên cố gắng đăng nhập bằng mật khẩu"
+            defaultMessage="Là người dùng {allowedDomain}, bạn phải đăng nhập bằng {allowedDomain} {tpaLink} của mình."
             values={{ allowedDomain: context.allowedDomain, tpaLink }}
           />
         </p>
@@ -118,17 +118,17 @@ const LoginFailureMessage = (props) => {
           <p>
             <FormattedMessage
               id="login.incorrect.credentials.error.attempts.text.1"
-              description="Error message for incorrect email or password"
-              defaultMessage="The username, email or password you entered is incorrect. You have {remainingAttempts} more sign in
-                attempts before your account is temporarily locked."
+              description="Thông báo lỗi cho email hoặc mật khẩu không chính xác"
+              defaultMessage="Tên đăng nhập, email hoặc mật khẩu bạn nhập không chính xác. Bạn còn {remainingAttempts} lần đăng nhập
+                nữa trước khi tài khoản của bạn bị khóa tạm thời."
               values={{ remainingAttempts: context.remainingAttempts }}
             />
           </p>
           <p>
             <FormattedMessage
               id="login.incorrect.credentials.error.attempts.text.2"
-              description="Part of error message for incorrect email or password"
-              defaultMessage="If you've forgotten your password, {resetLink}"
+              description="Phần của thông báo lỗi cho email hoặc mật khẩu không chính xác"
+              defaultMessage="Nếu bạn đã quên mật khẩu, {resetLink}"
               values={{ resetLink }}
             />
           </p>
@@ -143,8 +143,8 @@ const LoginFailureMessage = (props) => {
           <p>
             <FormattedMessage
               id="account.locked.out.message.2"
-              description="Part of message for when user account has been locked out after multiple failed login attempts"
-              defaultMessage="To be on the safe side, you can {resetLink} before trying again."
+              description="Phần của thông báo khi tài khoản người dùng bị khóa sau nhiều lần đăng nhập thất bại"
+              defaultMessage="Để an toàn, bạn có thể {resetLink} trước khi thử lại."
               values={{ resetLink }}
             />
           </p>
@@ -160,7 +160,7 @@ const LoginFailureMessage = (props) => {
           <p>
             <FormattedMessage
               id="login.incorrect.credentials.error.with.reset.link"
-              defaultMessage="The username, email, or password you entered is incorrect. Please try again or {resetLink}."
+              defaultMessage="Tên đăng nhập, email hoặc mật khẩu bạn nhập không chính xác. Vui lòng thử lại hoặc {resetLink}."
               values={{ resetLink }}
             />
           </p>

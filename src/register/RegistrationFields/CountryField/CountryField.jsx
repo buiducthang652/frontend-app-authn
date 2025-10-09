@@ -106,7 +106,7 @@ const CountryField = (props) => {
     <div className="mb-4">
       <FormAutosuggest
         floatingLabel={formatMessage(messages['registration.country.label'])}
-        aria-label="form autosuggest"
+        aria-label="biểu mẫu tự động gợi ý"
         name="country"
         value={countryFieldValue || {}}
         className={classNames({ 'form-field-error': props.errorMessage })}

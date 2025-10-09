@@ -25,9 +25,9 @@ const TermsOfService = (props) => {
       >
         <FormattedMessage
           id="register.page.terms.of.service"
-          defaultMessage="I agree to the {platformName}&nbsp;{termsOfService}"
-          description="Text that appears on registration form stating terms of service.
-                       It is a legal document that users must agree to."
+          defaultMessage="Tôi đồng ý với {platformName}&nbsp;{termsOfService}"
+          description="Văn bản xuất hiện trên form đăng ký nêu điều khoản dịch vụ.
+                       Đây là tài liệu pháp lý mà người dùng phải đồng ý."
           values={{
             platformName: getConfig().SITE_NAME,
             termsOfService: (

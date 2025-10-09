@@ -72,8 +72,8 @@ const messages = defineMessages({
   // Institution login
   'register.institution.login.page.title': {
     id: 'register.institution.login.page.title',
-    defaultMessage: 'Register with institution/campus credentials',
-    description: 'Heading of institution page',
+    defaultMessage: 'Đăng ký với thông tin đăng nhập tổ chức/trường học',
+    description: 'Tiêu đề của trang tổ chức',
   },
   // Validation messages
   'empty.name.field.error': {
@@ -118,56 +118,56 @@ const messages = defineMessages({
   },
   'username.validation.message': {
     id: 'username.validation.message',
-    defaultMessage: 'Username must be between 2 and 30 characters',
-    description: 'Error message for empty username field',
+    defaultMessage: 'Tên đăng nhập phải từ 2 đến 30 ký tự',
+    description: 'Thông báo lỗi cho trường tên đăng nhập trống',
   },
   'name.validation.message': {
     id: 'name.validation.message',
-    defaultMessage: 'Enter a valid name',
-    description: 'Validation message that appears when fullname contain URL',
+    defaultMessage: 'Nhập tên hợp lệ',
+    description: 'Thông báo xác thực xuất hiện khi họ và tên chứa URL',
   },
   'password.validation.message': {
     id: 'password.validation.message',
-    defaultMessage: 'Password criteria has not been met',
-    description: 'Error message for empty or invalid password',
+    defaultMessage: 'Tiêu chí mật khẩu chưa được đáp ứng',
+    description: 'Thông báo lỗi cho mật khẩu trống hoặc không hợp lệ',
   },
   'username.format.validation.message': {
     id: 'username.format.validation.message',
-    defaultMessage: 'Usernames can only contain letters (A-Z, a-z), numerals (0-9), underscores (_), and hyphens (-). Usernames cannot contain spaces',
-    description: 'Validation message that appears when username format is invalid',
+    defaultMessage: 'Tên đăng nhập chỉ có thể chứa chữ cái (A-Z, a-z), số (0-9), dấu gạch dưới (_) và dấu gạch ngang (-). Tên đăng nhập không thể chứa khoảng trắng',
+    description: 'Thông báo xác thực xuất hiện khi định dạng tên đăng nhập không hợp lệ',
   },
   // Error messages
   'registration.request.failure.header': {
     id: 'registration.request.failure.header',
-    defaultMessage: 'We couldn\'t create your account.',
-    description: 'error message when registration failure.',
+    defaultMessage: 'Chúng tôi không thể tạo tài khoản của bạn.',
+    description: 'thông báo lỗi khi đăng ký thất bại.',
   },
   'registration.empty.form.submission.error': {
     id: 'registration.empty.form.submission.error',
-    defaultMessage: 'Please check your responses and try again.',
-    description: 'Error message that appears on top of the form when empty form is submitted',
+    defaultMessage: 'Vui lòng kiểm tra phản hồi của bạn và thử lại.',
+    description: 'Thông báo lỗi xuất hiện ở đầu form khi gửi form trống',
   },
   'registration.request.server.error': {
     id: 'registration.request.server.error',
-    defaultMessage: 'An error has occurred. Try refreshing the page, or check your internet connection.',
-    description: 'Error message for internal server error.',
+    defaultMessage: 'Đã xảy ra lỗi. Hãy thử làm mới trang hoặc kiểm tra kết nối internet của bạn.',
+    description: 'Thông báo lỗi cho lỗi máy chủ nội bộ.',
   },
   'registration.rate.limit.error': {
     id: 'registration.rate.limit.error',
-    defaultMessage: 'Too many failed registration attempts. Try again later.',
-    description: 'Error message that appears when an anonymous user has made too many failed registration attempts',
+    defaultMessage: 'Quá nhiều lần đăng ký thất bại. Hãy thử lại sau.',
+    description: 'Thông báo lỗi xuất hiện khi người dùng ẩn danh đã thực hiện quá nhiều lần đăng ký thất bại',
   },
   'registration.tpa.session.expired': {
     id: 'registration.tpa.session.expired',
-    defaultMessage: 'Registration using {provider} has timed out.',
+    defaultMessage: 'Đăng ký bằng {provider} đã hết thời gian.',
     description: '',
   },
   'registration.tpa.authentication.failure': {
     id: 'registration.tpa.authentication.failure',
-    defaultMessage: 'We are sorry, you are not authorized to access {platform_name} via this channel. '
-        + 'Please contact your learning administrator or manager in order to access {platform_name}.'
-        + '{lineBreak}{lineBreak}Error Details:{lineBreak}{errorMessage}',
-    description: 'Error message third party authentication pipeline fails',
+    defaultMessage: 'Chúng tôi xin lỗi, bạn không được phép truy cập {platform_name} qua kênh này. '
+        + 'Vui lòng liên hệ với quản trị viên học tập hoặc người quản lý để truy cập {platform_name}.'
+        + '{lineBreak}{lineBreak}Chi tiết lỗi:{lineBreak}{errorMessage}',
+    description: 'Thông báo lỗi khi pipeline xác thực bên thứ ba thất bại',
   },
   // Terms of Service and Honor Code
   'terms.of.service.and.honor.code': {

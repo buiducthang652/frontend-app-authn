@@ -24,9 +24,9 @@ const HonorCode = (props) => {
       <div id="honor-code" className="micro text-muted mt-4">
         <FormattedMessage
           id="register.page.terms.of.service.and.honor.code"
-          defaultMessage="By creating an account, you agree to the {tosAndHonorCode} and you acknowledge that {platformName} and each
-                Member process your personal data in accordance with the {privacyPolicy}."
-          description="Text that appears on registration form stating honor code and privacy policy"
+          defaultMessage="Bằng việc tạo tài khoản, bạn đồng ý với {tosAndHonorCode} và bạn xác nhận rằng {platformName} và mỗi
+                Thành viên xử lý dữ liệu cá nhân của bạn theo {privacyPolicy}."
+          description="Văn bản xuất hiện trên form đăng ký nêu quy tắc danh dự và chính sách bảo mật"
           values={{
             platformName: getConfig().SITE_NAME,
             tosAndHonorCode: (
@@ -67,8 +67,8 @@ const HonorCode = (props) => {
       >
         <FormattedMessage
           id="register.page.honor.code"
-          defaultMessage="I agree to the {platformName}&nbsp;{tosAndHonorCode}"
-          description="Text that appears on registration form stating honor code"
+          defaultMessage="Tôi đồng ý với {platformName}&nbsp;{tosAndHonorCode}"
+          description="Văn bản xuất hiện trên form đăng ký nêu quy tắc danh dự"
           values={{
             platformName: getConfig().SITE_NAME,
             tosAndHonorCode: (
