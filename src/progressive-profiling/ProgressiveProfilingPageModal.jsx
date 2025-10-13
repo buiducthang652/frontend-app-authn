@@ -19,7 +19,7 @@ const ProgressiveProfilingPageModal = (props) => {
 
   return (
     <ModalDialog
-      title={formatMessage(messages['modal.title'])}
+      title="Thông tin đã được lưu"
       isOpen={isOpen}
       onClose={() => {}}
       size="sm"
@@ -28,18 +28,18 @@ const ProgressiveProfilingPageModal = (props) => {
     >
       <ModalDialog.Header>
         <ModalDialog.Title>
-          {formatMessage(messages['modal.title'])}
+          Thông tin đã được lưu
         </ModalDialog.Title>
       </ModalDialog.Header>
 
       <ModalDialog.Body>
-        {formatMessage(messages['modal.description'])}
+        Cảm ơn bạn đã hoàn thiện hồ sơ. Thông tin này sẽ giúp chúng tôi cung cấp trải nghiệm tốt hơn cho bạn.
       </ModalDialog.Body>
 
       <ModalDialog.Footer>
         <ActionRow>
           <Button onClick={handleSubmit} variant="primary">
-            {formatMessage(messages['continue.to.platform'], { platformName })}
+            Tiếp tục đến {platformName}
           </Button>
         </ActionRow>
       </ModalDialog.Footer>

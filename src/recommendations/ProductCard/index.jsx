@@ -58,11 +58,19 @@ const ProductCard = ({
     });
   }
 
-  const productTypeCopy = formatMessage(
-    cardBadgesMessages[
-      `recommendation.product-card.pill-text.${createCodeFriendlyProduct(productType)}`
-    ],
-  );
+  const getProductTypeCopy = (type) => {
+    const productTypeKey = createCodeFriendlyProduct(type);
+    switch (productTypeKey) {
+      case 'course':
+        return 'Khóa học';
+      case 'professional-certificate':
+        return 'Chứng chỉ Chuyên nghiệp';
+      default:
+        return 'Khóa học';
+    }
+  };
+  
+  const productTypeCopy = getProductTypeCopy(productType);
   const handleCardClick = (event) => {
     event.preventDefault();
     trackRecommendationClick(

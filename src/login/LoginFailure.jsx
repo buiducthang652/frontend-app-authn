@@ -44,7 +44,7 @@ const LoginFailureMessage = (props) => {
 
   let resetLink = (
     <Hyperlink destination="reset" isInline>
-      {formatMessage(messages['login.incorrect.credentials.error.reset.link.text'])}
+      đặt lại mật khẩu
     </Hyperlink>
   );
 
@@ -53,34 +53,26 @@ const LoginFailureMessage = (props) => {
     case NON_COMPLIANT_PASSWORD_EXCEPTION: {
       errorMessage = (
         <>
-          <strong>{formatMessage(messages['non.compliant.password.title'])}</strong>
-          <p>{formatMessage(messages['non.compliant.password.message'])}</p>
+          <strong>Mật khẩu không tuân thủ</strong>
+          <p>Chúng tôi đã gặp sự cố với mật khẩu của bạn. Vui lòng đặt lại mật khẩu của bạn.</p>
         </>
       );
       break;
     }
     case FORBIDDEN_REQUEST:
-      errorMessage = <p>{formatMessage(messages['login.rate.limit.reached.message'])}</p>;
+      errorMessage = <p>Quá nhiều yêu cầu đăng nhập thất bại từ địa chỉ IP này. Vui lòng thử lại sau.</p>;
       break;
     case INACTIVE_USER: {
       const supportLink = (
         <a href={context.supportLink}>
-          {formatMessage(messages['contact.support.link'], { platformName: context.platformName })}
+          liên hệ hỗ trợ {context.platformName}
         </a>
       );
       errorMessage = (
         <p>
-          <FormattedMessage
-            id="login.inactive.user.error"
-            defaultMessage="Để đăng nhập, bạn cần kích hoạt tài khoản của mình.{lineBreak}
-            {lineBreak}Chúng tôi vừa gửi một liên kết kích hoạt tới {email}. Nếu bạn không nhận được email,
-            hãy kiểm tra thư mục spam hoặc {supportLink}."
-            values={{
-              lineBreak: <br />,
-              email: <strong className="data-hj-suppress">{context.email}</strong>,
-              supportLink,
-            }}
-          />
+          Để đăng nhập, bạn cần kích hoạt tài khoản của mình.<br />
+          <br />Chúng tôi vừa gửi một liên kết kích hoạt tới <strong className="data-hj-suppress">{context.email}</strong>. Nếu bạn không nhận được email,
+          hãy kiểm tra thư mục spam hoặc {supportLink}.
         </p>
       );
       break;
@@ -89,48 +81,33 @@ const LoginFailureMessage = (props) => {
       const url = `${getConfig().LMS_BASE_URL}/dashboard/?tpa_hint=${context.tpaHint}`;
       const tpaLink = (
         <a href={url}>
-          {formatMessage(messages['tpa.account.link'], { provider: context.provider })}
+          Đăng nhập với {context.provider}
         </a>
       );
       errorMessage = (
         <p>
-          <FormattedMessage
-            id="allowed.domain.login.error"
-            description="Hiển thị thông báo lỗi này khi người dùng nhân viên cố gắng đăng nhập bằng mật khẩu"
-            defaultMessage="Là người dùng {allowedDomain}, bạn phải đăng nhập bằng {allowedDomain} {tpaLink} của mình."
-            values={{ allowedDomain: context.allowedDomain, tpaLink }}
-          />
+          Là người dùng {context.allowedDomain}, bạn phải đăng nhập bằng {context.allowedDomain} {tpaLink} của mình.
         </p>
       );
       break;
     }
     case INVALID_FORM:
-      errorMessage = <p>{formatMessage(messages['login.form.invalid.error.message'])}</p>;
+      errorMessage = <p>Vui lòng điền đầy đủ thông tin trong form để đăng nhập.</p>;
       break;
     case FAILED_LOGIN_ATTEMPT: {
       resetLink = (
         <Hyperlink destination="reset" isInline>
-          {formatMessage(messages['login.incorrect.credentials.error.before.account.blocked.text'])}
+          đặt lại mật khẩu
         </Hyperlink>
       );
       errorMessage = (
         <>
           <p>
-            <FormattedMessage
-              id="login.incorrect.credentials.error.attempts.text.1"
-              description="Thông báo lỗi cho email hoặc mật khẩu không chính xác"
-              defaultMessage="Tên đăng nhập, email hoặc mật khẩu bạn nhập không chính xác. Bạn còn {remainingAttempts} lần đăng nhập
-                nữa trước khi tài khoản của bạn bị khóa tạm thời."
-              values={{ remainingAttempts: context.remainingAttempts }}
-            />
+            Tên đăng nhập, email hoặc mật khẩu bạn nhập không chính xác. Bạn còn {context.remainingAttempts} lần đăng nhập
+            nữa trước khi tài khoản của bạn bị khóa tạm thời.
           </p>
           <p>
-            <FormattedMessage
-              id="login.incorrect.credentials.error.attempts.text.2"
-              description="Phần của thông báo lỗi cho email hoặc mật khẩu không chính xác"
-              defaultMessage="Nếu bạn đã quên mật khẩu, {resetLink}"
-              values={{ resetLink }}
-            />
+            Nếu bạn đã quên mật khẩu, {resetLink}
           </p>
         </>
       );
@@ -139,14 +116,9 @@ const LoginFailureMessage = (props) => {
     case ACCOUNT_LOCKED_OUT: {
       errorMessage = (
         <>
-          <p>{formatMessage(messages['account.locked.out.message.1'])}</p>
+          <p>Tài khoản của bạn đã bị khóa tạm thời do quá nhiều lần đăng nhập thất bại.</p>
           <p>
-            <FormattedMessage
-              id="account.locked.out.message.2"
-              description="Phần của thông báo khi tài khoản người dùng bị khóa sau nhiều lần đăng nhập thất bại"
-              defaultMessage="Để an toàn, bạn có thể {resetLink} trước khi thử lại."
-              values={{ resetLink }}
-            />
+            Để an toàn, bạn có thể {resetLink} trước khi thử lại.
           </p>
         </>
       );
@@ -154,15 +126,11 @@ const LoginFailureMessage = (props) => {
     }
     case INCORRECT_EMAIL_PASSWORD:
       if (context.failureCount <= 1) {
-        errorMessage = <p>{formatMessage(messages['login.incorrect.credentials.error'])}</p>;
+        errorMessage = <p>Tên đăng nhập, email hoặc mật khẩu bạn nhập không chính xác. Vui lòng thử lại.</p>;
       } else if (context.failureCount === 2) {
         errorMessage = (
           <p>
-            <FormattedMessage
-              id="login.incorrect.credentials.error.with.reset.link"
-              defaultMessage="Tên đăng nhập, email hoặc mật khẩu bạn nhập không chính xác. Vui lòng thử lại hoặc {resetLink}."
-              values={{ resetLink }}
-            />
+            Tên đăng nhập, email hoặc mật khẩu bạn nhập không chính xác. Vui lòng thử lại hoặc {resetLink}.
           </p>
         );
       }
@@ -183,23 +151,20 @@ const LoginFailureMessage = (props) => {
     case TPA_AUTHENTICATION_FAILURE:
       errorMessage = (
         <p>
-          {formatMessage(messages['login.tpa.authentication.failure'], {
-            platform_name: getConfig().SITE_NAME,
-            lineBreak: <br />,
-            errorMessage: context.errorMessage,
-          })}
+          Chúng tôi gặp sự cố khi xử lý yêu cầu đăng nhập của bạn. Vui lòng thử lại.<br />
+          Thông tin lỗi: {context.errorMessage}
         </p>
       );
       break;
     case INTERNAL_SERVER_ERROR:
     default:
-      errorMessage = <p>{formatMessage(messages['internal.server.error.message'])}</p>;
+      errorMessage = <p>Đã xảy ra lỗi bên trong máy chủ. Vui lòng thử lại sau.</p>;
       break;
   }
 
   return (
     <Alert id="login-failure-alert" className="mb-5" variant="danger" icon={Error}>
-      <Alert.Heading>{formatMessage(messages['login.failure.header.title'])}</Alert.Heading>
+      <Alert.Heading>Chúng tôi không thể đăng nhập bạn vào</Alert.Heading>
       { errorMessage }
     </Alert>
   );

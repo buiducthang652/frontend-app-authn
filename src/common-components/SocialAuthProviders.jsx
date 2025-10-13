@@ -47,8 +47,8 @@ const SocialAuthProviders = (props) => {
       <span id="provider-name" className="notranslate mr-auto pl-2" aria-hidden="true">{provider.name}</span>
       <span className="sr-only">
         {referrer === LOGIN_PAGE
-          ? formatMessage(messages['sso.sign.in.with'], { providerName: provider.name })
-          : formatMessage(messages['sso.create.account.using'], { providerName: provider.name })}
+          ? `Đăng nhập với ${provider.name}`
+          : `Tạo tài khoản bằng ${provider.name}`}
       </span>
     </button>
   ));

@@ -14,17 +14,12 @@ const ProductCardFooter = ({
   cardType,
 }) => {
   const intl = useIntl();
-  const courseLengthLabel = courseLength > 1 ? 'Courses' : 'Course';
+  const courseLengthLabel = courseLength > 1 ? 'Khóa học' : 'Khóa học';
 
   if (courseLength) {
     return (
       <p className="x-small">
-        {intl.formatMessage(
-          cardFooterMessages[
-            'recommendation.product-card.footer-text.number-of-courses'
-          ],
-          { length: courseLength, label: courseLengthLabel },
-        )}
+        {courseLength} {courseLengthLabel}
       </p>
     );
   }

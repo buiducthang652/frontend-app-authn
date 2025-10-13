@@ -22,35 +22,26 @@ const HonorCode = (props) => {
   if (fieldType === 'tos_and_honor_code') {
     return (
       <div id="honor-code" className="micro text-muted mt-4">
-        <FormattedMessage
-          id="register.page.terms.of.service.and.honor.code"
-          defaultMessage="Bằng việc tạo tài khoản, bạn đồng ý với {tosAndHonorCode} và bạn xác nhận rằng {platformName} và mỗi
-                Thành viên xử lý dữ liệu cá nhân của bạn theo {privacyPolicy}."
-          description="Văn bản xuất hiện trên form đăng ký nêu quy tắc danh dự và chính sách bảo mật"
-          values={{
-            platformName: getConfig().SITE_NAME,
-            tosAndHonorCode: (
-              <Hyperlink
-                className="inline-link"
-                destination={getConfig().TOS_AND_HONOR_CODE || '#'}
-                target="_blank"
-                showLaunchIcon={false}
-              >
-                {formatMessage(messages['terms.of.service.and.honor.code'])}
-              </Hyperlink>
-            ),
-            privacyPolicy: (
-              <Hyperlink
-                className="inline-link"
-                destination={getConfig().PRIVACY_POLICY || '#'}
-                target="_blank"
-                showLaunchIcon={false}
-              >
-                {formatMessage(messages['privacy.policy'])}
-              </Hyperlink>
-            ),
-          }}
-        />
+        <>
+          Bằng việc tạo tài khoản, bạn đồng ý với{' '}
+          <Hyperlink
+            className="inline-link"
+            destination={getConfig().TOS_AND_HONOR_CODE || '#'}
+            target="_blank"
+            showLaunchIcon={false}
+          >
+            Điều khoản Dịch vụ và Quy tắc Danh dự
+          </Hyperlink>
+          {' '}và bạn xác nhận rằng {getConfig().SITE_NAME} và mỗi Thành viên xử lý dữ liệu cá nhân của bạn theo{' '}
+          <Hyperlink
+            className="inline-link"
+            destination={getConfig().PRIVACY_POLICY || '#'}
+            target="_blank"
+            showLaunchIcon={false}
+          >
+            Chính sách Bảo mật
+          </Hyperlink>.
+        </>
       </div>
     );
   }
@@ -65,19 +56,12 @@ const HonorCode = (props) => {
         value={value}
         onChange={onChangeHandler}
       >
-        <FormattedMessage
-          id="register.page.honor.code"
-          defaultMessage="Tôi đồng ý với {platformName}&nbsp;{tosAndHonorCode}"
-          description="Văn bản xuất hiện trên form đăng ký nêu quy tắc danh dự"
-          values={{
-            platformName: getConfig().SITE_NAME,
-            tosAndHonorCode: (
-              <Hyperlink variant="muted" destination={getConfig().TOS_AND_HONOR_CODE || '#'} target="_blank">
-                {formatMessage(messages['honor.code'])}
-              </Hyperlink>
-            ),
-          }}
-        />
+        <>
+          Tôi đồng ý với {getConfig().SITE_NAME}&nbsp;
+          <Hyperlink variant="muted" destination={getConfig().TOS_AND_HONOR_CODE || '#'} target="_blank">
+            Quy tắc Danh dự
+          </Hyperlink>
+        </>
       </Form.Checkbox>
       {errorMessage && (
         <Form.Control.Feedback type="invalid" className="form-text-size" hasIcon={false}>

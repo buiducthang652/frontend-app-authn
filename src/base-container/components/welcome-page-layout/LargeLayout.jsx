@@ -20,12 +20,12 @@ const LargeLayout = ({ fullName }) => {
           <div className="large-screen-left-container mr-n4.5 large-yellow-line mt-5" />
           <div>
             <h1 className="welcome-to-platform data-hj-suppress">
-              {formatMessage(messages['welcome.to.platform'], { siteName: getConfig().SITE_NAME, fullName })}
+              Chào mừng đến với {getConfig().SITE_NAME}, {fullName}
             </h1>
             <h2 className="complete-your-profile">
-              {formatMessage(messages['complete.your.profile.1'])}
+              Hoàn thành hồ sơ của bạn
               <div className="text-accent-a">
-                {formatMessage(messages['complete.your.profile.2'])}
+                để bắt đầu hành trình học tập
               </div>
             </h2>
           </div>

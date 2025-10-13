@@ -30,7 +30,7 @@ const ZendeskHelp = () => {
           },
         ],
         selectTicketForm: {
-          '*': formatMessage(messages.selectTicketForm),
+          '*': 'Chọn biểu mẫu hỗ trợ',
         },
         attachments: true,
       },
@@ -40,10 +40,10 @@ const ZendeskHelp = () => {
       answerBot: {
         suppress: false,
         contactOnlyAfterQuery: true,
-        title: { '*': formatMessage(messages.supportTitle) },
+        title: { '*': 'Hỗ trợ' },
         avatar: {
           url: getConfig().ZENDESK_LOGO_URL,
-          name: { '*': formatMessage(messages.supportTitle) },
+          name: { '*': 'Hỗ trợ' },
         },
       },
     },

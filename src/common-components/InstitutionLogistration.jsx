@@ -1,12 +1,9 @@
 import React from 'react';
 
 import { getConfig } from '@edx/frontend-platform';
-import { useIntl } from '@edx/frontend-platform/i18n';
 import { Button, Hyperlink, Icon } from '@openedx/paragon';
 import { Institution } from '@openedx/paragon/icons';
 import PropTypes from 'prop-types';
-
-import messages from './messages';
 
 /**
  * This component renders the Institution login button
@@ -32,11 +29,7 @@ export const RenderInstitutionButton = props => {
  * */
 const InstitutionLogistration = props => {
   const lmsBaseUrl = getConfig().LMS_BASE_URL;
-  const { formatMessage } = useIntl();
-  const {
-    secondaryProviders,
-    headingTitle,
-  } = props;
+  const { secondaryProviders, headingTitle } = props;
 
   return (
     <>
@@ -46,7 +39,7 @@ const InstitutionLogistration = props => {
             {headingTitle}
           </h4>
           <p className="mb-2">
-            {formatMessage(messages['institution.login.page.sub.heading'])}
+            Đăng nhập bằng tài khoản tổ chức của bạn để tiếp tục.
           </p>
         </div>
       </div>

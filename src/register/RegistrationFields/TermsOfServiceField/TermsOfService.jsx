@@ -23,20 +23,12 @@ const TermsOfService = (props) => {
         value={value}
         onChange={onChangeHandler}
       >
-        <FormattedMessage
-          id="register.page.terms.of.service"
-          defaultMessage="Tôi đồng ý với {platformName}&nbsp;{termsOfService}"
-          description="Văn bản xuất hiện trên form đăng ký nêu điều khoản dịch vụ.
-                       Đây là tài liệu pháp lý mà người dùng phải đồng ý."
-          values={{
-            platformName: getConfig().SITE_NAME,
-            termsOfService: (
-              <Hyperlink variant="muted" destination={getConfig().TOS_LINK || '#'} target="_blank">
-                {formatMessage(messages['terms.of.service'])}
-              </Hyperlink>
-            ),
-          }}
-        />
+        <>
+          Tôi đồng ý với {getConfig().SITE_NAME}&nbsp;
+          <Hyperlink variant="muted" destination={getConfig().TOS_LINK || '#'} target="_blank">
+            Điều khoản Dịch vụ
+          </Hyperlink>
+        </>
       </Form.Checkbox>
       {errorMessage && (
         <Form.Control.Feedback type="invalid" className="form-text-size" hasIcon={false}>

@@ -25,9 +25,9 @@ const SmallLayout = () => {
             )}
           >
             <span>
-              {formatMessage(messages['start.learning'])}{' '}
+              Nền tảng{' '}
               <span className="text-accent-a d-inline-block">
-                {formatMessage(messages['with.site.name'], { siteName: getConfig().SITE_NAME })}
+                {getConfig().SITE_NAME}
               </span>
             </span>
           </h1>

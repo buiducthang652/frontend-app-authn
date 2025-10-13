@@ -85,8 +85,8 @@ const Logistration = (props) => {
       <Icon src={ChevronLeft} className="left-icon" />
       <span className="ml-2">
         {selectedPage === LOGIN_PAGE
-          ? formatMessage(messages['logistration.sign.in'])
-          : formatMessage(messages['logistration.register'])}
+          ? 'Đăng nhập'
+          : 'Đăng ký'}
       </span>
     </div>
   );
@@ -109,7 +109,7 @@ const Logistration = (props) => {
               )}
               <div id="main-content" className="main-content">
                 {!institutionLogin && (
-                  <h3 className="mb-4.5">{formatMessage(messages['logistration.sign.in'])}</h3>
+                  <h3 className="mb-4.5">Đăng nhập</h3>
                 )}
                 <LoginPage institutionLogin={institutionLogin} handleInstitutionLogin={handleInstitutionLogin} />
               </div>
@@ -125,8 +125,8 @@ const Logistration = (props) => {
                 )
                 : (!isValidTpaHint() && !hideRegistrationLink && (
                   <Tabs defaultActiveKey={selectedPage} id="controlled-tab" onSelect={(tabKey) => handleOnSelect(tabKey, selectedPage)}>
-                    <Tab title={formatMessage(messages['logistration.register'])} eventKey={REGISTER_PAGE} />
-                    <Tab title={formatMessage(messages['logistration.sign.in'])} eventKey={LOGIN_PAGE} />
+                    <Tab title="Đăng ký" eventKey={REGISTER_PAGE} />
+                    <Tab title="Đăng nhập" eventKey={LOGIN_PAGE} />
                   </Tabs>
                 ))}
               { key && (
@@ -135,7 +135,7 @@ const Logistration = (props) => {
               <div id="main-content" className="main-content">
                 {!institutionLogin && !isValidTpaHint() && hideRegistrationLink && (
                   <h3 className="mb-4.5">
-                    {formatMessage(messages[selectedPage === LOGIN_PAGE ? 'logistration.sign.in' : 'logistration.register'])}
+                    {selectedPage === LOGIN_PAGE ? 'Đăng nhập' : 'Đăng ký'}
                   </h3>
                 )}
                 {selectedPage === LOGIN_PAGE

@@ -33,7 +33,7 @@ const RecommendationsLargeLayout = (props) => {
     return (
       <span id="recommendations-large-layout">
         <h1 className="h2 text-sm-center mb-5 mb-sm-4.5 text-left recommendations-container__heading">
-          {formatMessage(messages['recommendation.page.heading'])}
+          Chúng tôi có một vài đề xuất để giúp bạn bắt đầu.
         </h1>
 
         <RecommendationsList

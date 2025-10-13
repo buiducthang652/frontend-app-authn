@@ -71,9 +71,7 @@ const RecommendationsPage = () => {
   return (
     <>
       <Helmet>
-        <title>{formatMessage(messages['recommendation.page.title'],
-          { siteName: getConfig().SITE_NAME })}
-        </title>
+        <title>Khóa học đề xuất | {getConfig().SITE_NAME}</title>
       </Helmet>
       <div className="d-flex flex-column bg-light-200 min-vh-100">
         <div className="mb-2">
@@ -111,7 +109,7 @@ const RecommendationsPage = () => {
                   type="submit"
                   variant="outline-brand"
                   labels={{
-                    default: formatMessage(messages['recommendation.skip.button']),
+                    default: 'Bỏ qua và tiếp tục',
                   }}
                   onClick={handleSkip}
                 />

@@ -73,7 +73,7 @@ const CountryField = (props) => {
     const { value } = event.target;
 
     const { error } = validateCountryField(
-      value.trim(), countryList, formatMessage(messages['empty.country.field.error']), formatMessage(messages['invalid.country.field.error']),
+      value.trim(), countryList, 'Vui lòng chọn quốc gia', 'Quốc gia đã chọn không hợp lệ',
     );
     handleErrorChange('country', error);
   };
@@ -105,7 +105,7 @@ const CountryField = (props) => {
   return (
     <div className="mb-4">
       <FormAutosuggest
-        floatingLabel={formatMessage(messages['registration.country.label'])}
+        floatingLabel="Quốc gia"
         aria-label="biểu mẫu tự động gợi ý"
         name="country"
         value={countryFieldValue || {}}

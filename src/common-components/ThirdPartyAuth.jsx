@@ -44,8 +44,8 @@ const ThirdPartyAuth = (props) => {
       {((isEnterpriseLoginDisabled && isInstitutionAuthActive) || isSocialAuthActive) && (
         <div className="mt-4 mb-3 h4">
           {isLoginPage
-            ? formatMessage(messages['login.other.options.heading'])
-            : formatMessage(messages['registration.other.options.heading'])}
+            ? 'Hoặc đăng nhập bằng'
+            : 'Hoặc đăng ký bằng'}
         </div>
       )}
       {(isLoginPage && !isEnterpriseLoginDisabled && isSocialAuthActive) && (
@@ -58,7 +58,7 @@ const ThirdPartyAuth = (props) => {
           destination={enterpriseLoginURL}
         >
           <Icon src={Institution} className="institute-icon" />
-          {formatMessage(messages['enterprise.login.btn.text'])}
+          Đăng nhập với tổ chức của bạn
         </Hyperlink>
       )}
 
@@ -71,7 +71,7 @@ const ThirdPartyAuth = (props) => {
           {(isEnterpriseLoginDisabled && isInstitutionAuthActive) && (
             <RenderInstitutionButton
               onSubmitHandler={handleInstitutionLogin}
-              buttonTitle={formatMessage(messages['institution.login.button'])}
+              buttonTitle="Đăng nhập tổ chức"
             />
           )}
           {isSocialAuthActive && (

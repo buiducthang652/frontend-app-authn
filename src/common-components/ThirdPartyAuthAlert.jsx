@@ -15,9 +15,9 @@ const ThirdPartyAuthAlert = (props) => {
   let message;
 
   if (referrer === LOGIN_PAGE) {
-    message = formatMessage(messages['login.third.party.auth.account.not.linked'], { currentProvider, platformName });
+    message = `Bạn đã đăng nhập thành công với ${currentProvider}, nhưng tài khoản ${currentProvider} của bạn chưa được liên kết với tài khoản ${platformName}. Để liên kết tài khoản của bạn, hãy đăng nhập với tên người dùng và mật khẩu ${platformName} của bạn trước.`;
   } else {
-    message = formatMessage(messages['register.third.party.auth.account.not.linked'], { currentProvider, platformName });
+    message = `Bạn đã đăng nhập thành công với ${currentProvider}. Để hoàn tất việc đăng ký, chúng tôi cần thêm thông tin. Đăng ký với ${platformName} của bạn để bạn có thể dễ dàng đăng nhập vào tương lai.`;
   }
 
   if (!currentProvider) {
@@ -28,12 +28,12 @@ const ThirdPartyAuthAlert = (props) => {
     <>
       <Alert id="tpa-alert" className={referrer === REGISTER_PAGE ? 'alert-success mt-n2 mb-5' : 'alert-warning mt-n2 mb-5'}>
         {referrer === REGISTER_PAGE ? (
-          <Alert.Heading>{formatMessage(messages['tpa.alert.heading'])}</Alert.Heading>
+          <Alert.Heading>Chúng tôi cần thêm thông tin để hoàn tất đăng ký của bạn.</Alert.Heading>
         ) : null}
         <p>{ message }</p>
       </Alert>
       {referrer === REGISTER_PAGE ? (
-        <h4 className="mt-4 mb-4">{formatMessage(messages['registration.using.tpa.form.heading'])}</h4>
+        <h4 className="mt-4 mb-4">Tạo tài khoản của bạn</h4>
       ) : null}
     </>
   );

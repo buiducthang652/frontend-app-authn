@@ -32,30 +32,31 @@ const RegistrationFailureMessage = (props) => {
   let errorMessage;
   switch (errorCode) {
     case INTERNAL_SERVER_ERROR:
-      errorMessage = formatMessage(messages['registration.request.server.error']);
+      errorMessage = 'Đã xảy ra lỗi server. Vui lòng thử lại sau.';
      break;
     case FORBIDDEN_REQUEST:
-      errorMessage = formatMessage(messages['registration.rate.limit.error']);
+      errorMessage = 'Quá nhiều yêu cầu đăng ký. Vui lòng thử lại sau.';
       break;
     case TPA_AUTHENTICATION_FAILURE:
-      errorMessage = formatMessage(messages['registration.tpa.authentication.failure'],
-        {
-          platform_name: getConfig().SITE_NAME,
-          lineBreak: <br />,
-          errorMessage: context.errorMessage,
-        });
+      errorMessage = (
+        <>
+          Chúng tôi không thể tạo tài khoản {getConfig().SITE_NAME} cho bạn. 
+          <br />
+          {context.errorMessage}
+        </>
+      );
       break;
     case TPA_SESSION_EXPIRED:
-      errorMessage = formatMessage(messages['registration.tpa.session.expired'], { provider: context.provider });
+      errorMessage = `Phiên đăng nhập ${context.provider} của bạn đã hết hạn. Vui lòng thử lại.`;
       break;
     default:
-      errorMessage = formatMessage(messages['registration.empty.form.submission.error']);
+      errorMessage = 'Vui lòng kiểm tra lại thông tin đã nhập và thử lại.';
       break;
   }
 
   return (
     <Alert id="validation-errors" className="mb-5" variant="danger" icon={Error}>
-      <Alert.Heading>{formatMessage(messages['registration.request.failure.header'])}</Alert.Heading>
+      <Alert.Heading>Đăng ký thất bại</Alert.Heading>
       <p>{errorMessage}</p>
     </Alert>
   );

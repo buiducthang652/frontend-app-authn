@@ -80,7 +80,7 @@ const PasswordField = (props) => {
       onClick={setHiddenTrue}
       size="sm"
       variant="secondary"
-      alt={formatMessage(messages['hide.password'])}
+      alt="Ẩn mật khẩu"
     />
   );
 
@@ -94,7 +94,7 @@ const PasswordField = (props) => {
       onClick={setHiddenFalse}
       size="sm"
       variant="secondary"
-      alt={formatMessage(messages['show.password'])}
+      alt="Hiển thị mật khẩu"
     />
   );
 
@@ -103,15 +103,15 @@ const PasswordField = (props) => {
     <Tooltip id={`password-requirement-${placement}`}>
       <span id="letter-check" className="d-flex align-items-center">
         {LETTER_REGEX.test(props.value) ? <Icon className="text-success mr-1" src={Check} /> : <Icon className="mr-1 text-light-700" src={Remove} />}
-        {formatMessage(messages['one.letter'])}
+        Ít nhất một chữ cái
       </span>
       <span id="number-check" className="d-flex align-items-center">
         {NUMBER_REGEX.test(props.value) ? <Icon className="text-success mr-1" src={Check} /> : <Icon className="mr-1 text-light-700" src={Remove} />}
-        {formatMessage(messages['one.number'])}
+        Ít nhất một chữ số
       </span>
       <span id="characters-check" className="d-flex align-items-center">
         {props.value.length >= 8 ? <Icon className="text-success mr-1" src={Check} /> : <Icon className="mr-1 text-light-700" src={Remove} />}
-        {formatMessage(messages['eight.characters'])}
+        Ít nhất 8 ký tự
       </span>
     </Tooltip>
   );
@@ -138,7 +138,7 @@ const PasswordField = (props) => {
       {props.errorMessage !== '' && (
         <Form.Control.Feedback key="error" className="form-text-size" hasIcon={false} feedback-for={props.name} type="invalid">
           {props.errorMessage}
-          {props.showScreenReaderText && <span className="sr-only">{formatMessage(messages['password.sr.only.helping.text'])}</span>}
+          {props.showScreenReaderText && <span className="sr-only">Mật khẩu phải chứa ít nhất một chữ cái, một chữ số và tối thiểu 8 ký tự</span>}
         </Form.Control.Feedback>
       )}
     </Form.Group>

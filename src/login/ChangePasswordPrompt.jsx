@@ -47,11 +47,14 @@ const ChangePasswordPrompt = ({ variant, redirectUrl }) => {
     >
       <ModalDialog.Header>
         <ModalDialog.Title>
-          {formatMessage(messages[`password.security.${variant}.title`])}
+          {variant === 'nudge' ? 'Cập nhật mật khẩu của bạn' : 'Yêu cầu đặt lại mật khẩu'}
         </ModalDialog.Title>
       </ModalDialog.Header>
       <ModalDialog.Body>
-        {formatMessage(messages[`password.security.${variant}.body`])}
+        {variant === 'nudge' 
+          ? 'Để bảo vệ tài khoản của bạn, chúng tôi khuyên bạn nên cập nhật mật khẩu. Bạn có thể tiếp tục sử dụng tài khoản của mình bằng mật khẩu hiện tại hoặc tạo mật khẩu mới.'
+          : 'Chúng tôi yêu cầu bạn đặt lại mật khẩu để đảm bảo bảo mật tài khoản của bạn.'
+        }
       </ModalDialog.Body>
       <ModalDialog.Footer>
         <ActionRow className={classNames(
@@ -60,7 +63,7 @@ const ChangePasswordPrompt = ({ variant, redirectUrl }) => {
         >
           {variant === 'nudge' ? (
             <ModalDialog.CloseButton id="password-security-close" variant="tertiary">
-              {formatMessage(messages['password.security.close.button'])}
+              Để sau
             </ModalDialog.CloseButton>
           ) : null}
           <Link
@@ -71,7 +74,7 @@ const ChangePasswordPrompt = ({ variant, redirectUrl }) => {
             )}
             to={updatePathWithQueryParams(RESET_PAGE)}
           >
-            {formatMessage(messages['password.security.redirect.to.reset.password.button'])}
+            Đặt lại mật khẩu
           </Link>
         </ActionRow>
       </ModalDialog.Footer>

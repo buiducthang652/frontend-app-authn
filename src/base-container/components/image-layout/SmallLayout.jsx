@@ -1,14 +1,9 @@
 import React from 'react';
 
 import { getConfig } from '@edx/frontend-platform';
-import { useIntl } from '@edx/frontend-platform/i18n';
 import { Hyperlink, Image } from '@openedx/paragon';
 
-import messages from './messages';
-
 const SmallLayout = () => {
-  const { formatMessage } = useIntl();
-
   return (
     <span
       className="w-100 bg-primary-500 banner__image small-layout"
@@ -20,10 +15,10 @@ const SmallLayout = () => {
       <div className="ml-5 mr-1 pb-3.5 pt-3.5">
         <h1 className="display-2">
           <span className="text-light-500">
-            {formatMessage(messages['your.career.turning.point'])}{' '}
+            Điểm khởi đầu sự nghiệp của bạn{' '}
           </span>
           <span className="text-warning-300">
-            {formatMessage(messages['is.here'])}
+            là đây
           </span>
         </h1>
       </div>

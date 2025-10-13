@@ -127,12 +127,12 @@ const LoginPage = (props) => {
     const fieldErrors = { ...errors };
 
     if (emailOrUsername === '') {
-      fieldErrors.emailOrUsername = formatMessage(messages['email.validation.message']);
+      fieldErrors.emailOrUsername = 'Vui lòng nhập tên người dùng hoặc email của bạn.';
     } else if (emailOrUsername.length < 2) {
-      fieldErrors.emailOrUsername = formatMessage(messages['username.or.email.format.validation.less.chars.message']);
+      fieldErrors.emailOrUsername = 'Tên người dùng hoặc email phải có ít nhất 2 ký tự.';
     }
     if (password === '') {
-      fieldErrors.password = formatMessage(messages['password.validation.message']);
+      fieldErrors.password = 'Vui lòng nhập mật khẩu của bạn.';
     }
 
     return { ...fieldErrors };
@@ -195,14 +195,14 @@ const LoginPage = (props) => {
     return (
       <InstitutionLogistration
         secondaryProviders={secondaryProviders}
-        headingTitle={formatMessage(messages['institution.login.page.title'])}
+        headingTitle="Đăng nhập thông qua tổ chức của bạn"
       />
     );
   }
   return (
     <>
       <Helmet>
-        <title>{formatMessage(messages['login.page.title'], { siteName: getConfig().SITE_NAME })}</title>
+        <title>Đăng nhập | {getConfig().SITE_NAME}</title>
       </Helmet>
       <RedirectLogistration
         success={loginResult.success}
@@ -231,7 +231,7 @@ const LoginPage = (props) => {
             handleChange={handleOnChange}
             handleFocus={handleOnFocus}
             errorMessage={errors.emailOrUsername}
-            floatingLabel={formatMessage(messages['login.user.identity.label'])}
+            floatingLabel="Tên người dùng hoặc email"
           />
           <PasswordField
             name="password"
@@ -242,7 +242,7 @@ const LoginPage = (props) => {
             handleChange={handleOnChange}
             handleFocus={handleOnFocus}
             errorMessage={errors.password}
-            floatingLabel={formatMessage(messages['login.password.label'])}
+            floatingLabel="Mật khẩu"
           />
           <StatefulButton
             name="sign-in"
@@ -252,7 +252,7 @@ const LoginPage = (props) => {
             className="login-button-width"
             state={submitState}
             labels={{
-              default: formatMessage(messages['sign.in.button']),
+              default: 'Đăng nhập',
               pending: '',
             }}
             onClick={handleSubmit}
@@ -265,7 +265,7 @@ const LoginPage = (props) => {
             to={updatePathWithQueryParams(RESET_PAGE)}
             onClick={trackForgotPasswordLinkClick}
           >
-            {formatMessage(messages['forgot.password'])}
+            Quên mật khẩu?
           </Link>
           <ThirdPartyAuth
             currentProvider={currentProvider}

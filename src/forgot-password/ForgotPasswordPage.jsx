@@ -59,9 +59,9 @@ const ForgotPasswordPage = (props) => {
     let error = '';
 
     if (value === '') {
-      error = formatMessage(messages['forgot.password.empty.email.field.error']);
+      error = 'Vui lòng nhập email của bạn.';
     } else if (!emailRegex.test(value)) {
-      error = formatMessage(messages['forgot.password.page.invalid.email.message']);
+      error = 'Định dạng email không hợp lệ. Vui lòng nhập một địa chỉ email hợp lệ.';
     }
 
     return error;
@@ -90,16 +90,14 @@ const ForgotPasswordPage = (props) => {
   const tabTitle = (
     <div className="d-inline-flex flex-wrap align-items-center">
       <Icon src={ChevronLeft} />
-      <span className="ml-2">{formatMessage(messages['sign.in.text'])}</span>
+      <span className="ml-2">Đăng nhập</span>
     </div>
   );
 
   return (
     <BaseContainer>
       <Helmet>
-        <title>{formatMessage(messages['forgot.password.page.title'],
-          { siteName: getConfig().SITE_NAME })}
-        </title>
+        <title>Quên mật khẩu | {getConfig().SITE_NAME}</title>
       </Helmet>
       <div>
         <Tabs activeKey="" id="controlled-tab" onSelect={(key) => navigate(updatePathWithQueryParams(key))}>
@@ -109,13 +107,13 @@ const ForgotPasswordPage = (props) => {
           <Form id="forget-password-form" name="forget-password-form" className="mw-xs">
             <ForgotPasswordAlert email={bannerEmail} emailError={formErrors} status={status} />
             <h2 className="h4">
-              {formatMessage(messages['forgot.password.page.heading'])}
+              Quên mật khẩu?
             </h2>
             <p className="mb-4">
-              {formatMessage(messages['forgot.password.page.instructions'])}
+              Nhập địa chỉ email mà bạn đã sử dụng khi đăng ký. Chúng tôi sẽ gửi cho bạn hướng dẫn để đặt lại mật khẩu.
             </p>
             <FormGroup
-              floatingLabel={formatMessage(messages['forgot.password.page.email.field.label'])}
+              floatingLabel="Email"
               name="email"
               value={email}
               autoComplete="on"
@@ -123,7 +121,7 @@ const ForgotPasswordPage = (props) => {
               handleChange={(e) => setEmail(e.target.value)}
               handleBlur={handleBlur}
               handleFocus={handleFocus}
-              helpText={[formatMessage(messages['forgot.password.email.help.text'], { platformName })]}
+              helpText={[`Email mà bạn đã sử dụng để đăng ký với ${platformName}.`]}
             />
             <StatefulButton
               id="submit-forget-password"
@@ -133,7 +131,7 @@ const ForgotPasswordPage = (props) => {
               className="forgot-password--button"
               state={submitState}
               labels={{
-                default: formatMessage(messages['forgot.password.page.submit.button']),
+                default: 'Đặt lại mật khẩu',
                 pending: '',
               }}
               onClick={handleSubmit}
@@ -148,11 +146,11 @@ const ForgotPasswordPage = (props) => {
                 target="_blank"
                 showLaunchIcon={false}
               >
-                {formatMessage(messages['need.help.sign.in.text'])}
+                Cần trợ giúp đăng nhập?
               </Hyperlink>
             )}
             <p className="mt-5.5 small text-gray-700">
-              {formatMessage(messages['additional.help.text'], { platformName })}
+              Để được hỗ trợ thêm, hãy liên hệ với chúng tôi tại {platformName} qua
               <span>
                 <Hyperlink isInline destination={`mailto:${getConfig().INFO_EMAIL}`}>{getConfig().INFO_EMAIL}</Hyperlink>
               </span>

@@ -99,7 +99,7 @@ const ConfigurableRegistrationForm = (props) => {
     if ((!value || !value.trim()) && fieldDescriptions[name]?.error_message) {
       error = fieldDescriptions[name].error_message;
     } else if (name === 'confirm_email' && value !== email) {
-      error = formatMessage(messages['email.do.not.match']);
+      error = 'Email xác nhận không khớp';
     }
     setFieldErrors(prevErrors => ({ ...prevErrors, [name]: error }));
   };
@@ -183,7 +183,7 @@ const ConfigurableRegistrationForm = (props) => {
         <FormFieldRenderer
           fieldData={{
             type: 'checkbox',
-            label: formatMessage(messages['registration.opt.in.label'], { siteName: getConfig().SITE_NAME }),
+            label: `Tôi muốn nhận thông tin về khóa học và dịch vụ từ ${getConfig().SITE_NAME}`,
             name: 'marketingEmailsOptIn',
           }}
           value={formFields.marketingEmailsOptIn}

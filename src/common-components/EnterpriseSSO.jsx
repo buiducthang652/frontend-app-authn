@@ -1,7 +1,6 @@
 import React from 'react';
 
 import { getConfig } from '@edx/frontend-platform';
-import { useIntl } from '@edx/frontend-platform/i18n';
 import { FontAwesomeIcon } from '@fortawesome/react-fontawesome';
 import {
   Button, Form,
@@ -10,14 +9,12 @@ import {
 import { Login } from '@openedx/paragon/icons';
 import PropTypes from 'prop-types';
 
-import messages from './messages';
 import { LOGIN_PAGE, SUPPORTED_ICON_CLASSES } from '../data/constants';
 
 /**
  * This component renders the Single sign-on (SSO) button only for the tpa provider passed
  * */
 const EnterpriseSSO = (props) => {
-  const { formatMessage } = useIntl();
   const tpaProvider = props.provider;
   const hideRegistrationLink = getConfig().ALLOW_PUBLIC_ACCOUNT_CREATION === false
     || getConfig().SHOW_REGISTRATION_LINKS === false;
@@ -38,7 +35,7 @@ const EnterpriseSSO = (props) => {
         <div className="d-flex flex-column">
           <div className="mw-450">
             <Form className="m-0">
-              <p>{formatMessage(messages['enterprisetpa.title.heading'], { providerName: tpaProvider.name })}</p>
+              <p>Đăng nhập với {tpaProvider.name}</p>
               <Button
                 id={tpaProvider.id}
                 key={tpaProvider.id}
@@ -76,8 +73,8 @@ const EnterpriseSSO = (props) => {
                 onClick={(e) => handleClick(e)}
               >
                 {hideRegistrationLink
-                  ? formatMessage(messages['enterprisetpa.login.button.text.public.account.creation.disabled'])
-                  : formatMessage(messages['enterprisetpa.login.button.text'])}
+                  ? 'Đăng nhập tài khoản công khai bị vô hiệu hóa'
+                  : 'Đăng nhập theo cách khác'}
               </Button>
             </Form>
           </div>

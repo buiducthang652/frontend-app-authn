@@ -24,7 +24,6 @@ const LargeLayout = () => {
               { 'ml-6': getConfig().SITE_NAME !== 'edX' },
             )}
           >
-            {/* {formatMessage(messages['start.learning'])} */}
             Nền tảng
             <div className="text-accent-a">
               {getConfig().SITE_NAME}

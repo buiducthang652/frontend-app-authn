@@ -198,9 +198,7 @@ const ProgressiveProfiling = (props) => {
   return (
     <BaseContainer showWelcomeBanner fullName={authenticatedUser?.fullName || authenticatedUser?.name}>
       <Helmet>
-        <title>{formatMessage(messages['progressive.profiling.page.title'],
-          { siteName: getConfig().SITE_NAME })}
-        </title>
+        <title>Thông tin bổ sung | {getConfig().SITE_NAME}</title>
       </Helmet>
       <ProgressiveProfilingPageModal isOpen={showModal} redirectUrl={registrationResult.redirectUrl} />
       {(props.shouldRedirect && welcomePageContext.nextUrl) && (
@@ -224,12 +222,12 @@ const ProgressiveProfiling = (props) => {
         ) : (
           <>
             <div>
-              <h2 className="pp-page__heading text-primary">{formatMessage(messages['progressive.profiling.page.heading'])}</h2>
+              <h2 className="pp-page__heading text-primary">Chào mừng! Hãy hoàn thiện hồ sơ của bạn</h2>
             </div><hr className="border-light-700 mb-4" />
             {showError ? (
               <Alert id="pp-page-errors" className="mb-3" variant="danger" icon={Error}>
-                <Alert.Heading>{formatMessage(messages['welcome.page.error.heading'])}</Alert.Heading>
-                <p>{formatMessage(messages['welcome.page.error.message'])}</p>
+                <Alert.Heading>Đã xảy ra lỗi</Alert.Heading>
+                <p>Có lỗi xảy ra trong quá trình xử lý. Vui lòng thử lại sau.</p>
               </Alert>
             ) : null}
             <Form>
@@ -244,7 +242,7 @@ const ProgressiveProfiling = (props) => {
                     showLaunchIcon={false}
                     onClick={() => (sendTrackEvent('edx.bi.welcome.page.support.link.clicked'))}
                   >
-                    {formatMessage(messages['optional.fields.information.link'])}
+                    Tại sao chúng tôi yêu cầu thông tin này?
                   </Hyperlink>
                 </span>
               )}
@@ -255,7 +253,7 @@ const ProgressiveProfiling = (props) => {
                   className="pp-page__button-width"
                   state={submitState}
                   labels={{
-                    default: showRecommendationsPage ? formatMessage(messages['optional.fields.next.button']) : formatMessage(messages['optional.fields.submit.button']),
+                    default: showRecommendationsPage ? 'Tiếp tục' : 'Gửi',
                     pending: '',
                   }}
                   onClick={handleSubmit}
@@ -266,7 +264,7 @@ const ProgressiveProfiling = (props) => {
                   type="submit"
                   variant="link"
                   labels={{
-                    default: formatMessage(messages['optional.fields.skip.button']),
+                    default: 'Bỏ qua',
                   }}
                   onClick={handleSkip}
                   onMouseDown={(e) => e.preventDefault()}

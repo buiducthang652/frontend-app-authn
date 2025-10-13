@@ -27,29 +27,34 @@ const AccountActivationMessage = ({ messageType }) => {
   let heading;
   switch (messageType) {
     case ACCOUNT_ACTIVATION_MESSAGE.SUCCESS: {
-      heading = formatMessage(messages[`account.${activationOrConfirmation}.success.message.title`]);
-      activationMessage = <span>{formatMessage(messages[`account.${activationOrConfirmation}.success.message`])}</span>;
+      heading = activationOrConfirmation === 'confirmation' 
+        ? 'Đã xác nhận tài khoản thành công!' 
+        : 'Đã kích hoạt tài khoản thành công!';
+      activationMessage = activationOrConfirmation === 'confirmation'
+        ? <span>Cảm ơn bạn đã xác nhận địa chỉ email của mình. Tài khoản của bạn hiện đã được xác nhận.</span>
+        : <span>Cảm ơn bạn đã kích hoạt tài khoản của mình. Tài khoản của bạn hiện đã được kích hoạt và bạn có thể đăng nhập.</span>;
       break;
     }
     case ACCOUNT_ACTIVATION_MESSAGE.INFO: {
-      activationMessage = formatMessage(messages[`account.${activationOrConfirmation}.info.message`]);
+      activationMessage = activationOrConfirmation === 'confirmation'
+        ? 'Chúng tôi đã gửi cho bạn một email xác nhận đến địa chỉ email bạn đã cung cấp. Vui lòng kiểm tra email của bạn và nhấp vào liên kết để xác nhận tài khoản của bạn.'
+        : 'Chúng tôi đã gửi cho bạn một email kích hoạt đến địa chỉ email bạn đã cung cấp. Vui lòng kiểm tra email của bạn và nhấp vào liên kết để kích hoạt tài khoản của bạn.';
       break;
     }
     case ACCOUNT_ACTIVATION_MESSAGE.ERROR: {
       const supportLink = (
         <Alert.Link href={getConfig().ACTIVATION_EMAIL_SUPPORT_LINK}>
-          {formatMessage(messages['account.activation.support.link'])}
+          liên hệ hỗ trợ
         </Alert.Link>
       );
 
-      heading = formatMessage(messages[`account.${activationOrConfirmation}.error.message.title`]);
+      heading = activationOrConfirmation === 'confirmation' 
+        ? 'Xác nhận tài khoản thất bại'
+        : 'Kích hoạt tài khoản thất bại';
       activationMessage = (
-        <FormattedMessage
-          id="account.activation.error.message"
-          defaultMessage="Something went wrong, please {supportLink} to resolve this issue."
-          description="Account activation error message"
-          values={{ supportLink }}
-        />
+        <span>
+          Đã xảy ra sự cố, vui lòng {supportLink} để giải quyết vấn đề này.
+        </span>
       );
       break;
     }

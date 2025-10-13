@@ -1,15 +1,10 @@
 import React from 'react';
 
 import { getConfig } from '@edx/frontend-platform';
-import { useIntl } from '@edx/frontend-platform/i18n';
 import { Hyperlink, Image } from '@openedx/paragon';
 import PropTypes from 'prop-types';
 
-import messages from './messages';
-
 const SmallLayout = ({ fullName }) => {
-  const { formatMessage } = useIntl();
-
   return (
     <div className="min-vw-100 bg-light-200">
       <div className="col-md-12 small-screen-top-stripe" />
@@ -20,12 +15,12 @@ const SmallLayout = ({ fullName }) => {
         <div className="small-yellow-line mt-4.5" />
         <div>
           <h1 className="h5 data-hj-suppress">
-            {formatMessage(messages['welcome.to.platform'], { siteName: getConfig().SITE_NAME, fullName })}
+            Chào mừng đến với {getConfig().SITE_NAME}, {fullName}
           </h1>
           <h2 className="h1">
-            {formatMessage(messages['complete.your.profile.1'])}
+            Hoàn thành hồ sơ của bạn
             <div className="text-accent-a">
-              {formatMessage(messages['complete.your.profile.2'])}
+              để bắt đầu hành trình học tập
             </div>
           </h2>
         </div>
